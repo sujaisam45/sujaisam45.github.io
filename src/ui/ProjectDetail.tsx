@@ -96,9 +96,13 @@ export function ProjectDetail({ project: p, onClose, onNav }: { project: Project
                   <a className="ws-link" href={p.github} target="_blank" rel="noreferrer">
                     Source on GitHub <span aria-hidden>↗</span>
                   </a>
-                ) : (
+                ) : CONTACT.github ? (
                   <a className="ws-link" href={CONTACT.github} target="_blank" rel="noreferrer">
                     More on GitHub · {CONTACT.githubHandle} <span aria-hidden>↗</span>
+                  </a>
+                ) : (
+                  <a className="ws-link" href={`mailto:${CONTACT.email}`}>
+                    Ask me about this project <span aria-hidden>↗</span>
                   </a>
                 )}
                 {p.demo && (

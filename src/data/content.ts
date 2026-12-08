@@ -144,7 +144,8 @@ export const SKILLS = [
 export const LANGUAGES = ['English: professional working proficiency', 'French: A2']
 
 export const CONTACT = {
-  github: 'https://github.com/sujaisam45',
+  /** GitHub profile URL — hidden until set (e.g. 'https://github.com/sujaisam45') */
+  github: '',
   githubHandle: 'sujaisam45',
   /** e.g. 'sujai@example.com' — left blank on purpose; hidden until set */
   email: 'sujaisam2004@gmail.com',

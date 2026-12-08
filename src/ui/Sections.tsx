@@ -242,7 +242,7 @@ export function ContactSection() {
   const links = [
     CONTACT.email && { label: 'Email', value: CONTACT.email, href: `mailto:${CONTACT.email}` },
     CONTACT.linkedin && { label: 'LinkedIn', value: CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: CONTACT.linkedin },
-    { label: 'GitHub', value: `github.com/${CONTACT.githubHandle}`, href: CONTACT.github },
+    CONTACT.github && { label: 'GitHub', value: `github.com/${CONTACT.githubHandle}`, href: CONTACT.github },
     CONTACT.cvUrl && { label: 'CV', value: 'Download my CV (PDF)', href: CONTACT.cvUrl, download: true },
   ].filter(Boolean) as { label: string; value: string; href: string; download?: boolean }[]
   return (

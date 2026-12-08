@@ -66,9 +66,11 @@ export function Resume({ onClose, onOpenProject }: { onClose: () => void; onOpen
                 {CONTACT.email}
               </a>
             )}
-            <a href={CONTACT.github} target="_blank" rel="noreferrer" className="r-btn">
-              GitHub · {CONTACT.githubHandle}
-            </a>
+            {CONTACT.github && (
+              <a href={CONTACT.github} target="_blank" rel="noreferrer" className="r-btn">
+                GitHub · {CONTACT.githubHandle}
+              </a>
+            )}
             {CONTACT.linkedin && (
               <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="r-btn">
                 LinkedIn
