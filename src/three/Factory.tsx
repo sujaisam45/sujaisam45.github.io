@@ -25,6 +25,7 @@ interface FactoryProps {
   onSelect: (id: RobotId) => void
   bubbleFor: (id: RobotId) => string | null
   compact: boolean
+  paused?: boolean
 }
 
 interface Station {
@@ -52,6 +53,7 @@ export default function Factory(props: FactoryProps) {
   return (
     <Canvas
       dpr={[1, dpr]}
+      frameloop={props.paused ? 'never' : 'always'}
       camera={{ fov: 40, position: [0, 3.8, 11], near: 0.1, far: 60 }}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onPointerMissed={() => props.setHovered(null)}

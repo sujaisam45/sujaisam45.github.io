@@ -4,7 +4,7 @@ import type { Mode } from '../hooks/env'
 import { Robot2D } from './Robot2D'
 
 /* ───────── HERO ───────── */
-export function Hero({ onEnter }: { onEnter: () => void }) {
+export function Hero({ onEnter, onResume }: { onEnter: () => void; onResume: () => void }) {
   return (
     <motion.section
       key="hero"
@@ -46,7 +46,9 @@ export function Hero({ onEnter }: { onEnter: () => void }) {
               <path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
-          <span className="text-sm text-indigo-200/60">{PROFILE.titles.join(' · ')}</span>
+          <button onClick={onResume} className="ghost-btn">
+            View résumé
+          </button>
         </motion.div>
       </div>
     </motion.section>
@@ -59,8 +61,10 @@ export function TopBar({
   mode,
   onMode,
   onContact,
+  onResume,
   onHome,
 }: {
+  onResume: () => void
   entered: boolean
   mode: Mode
   onMode: () => void
@@ -79,7 +83,10 @@ export function TopBar({
         </span>
       </button>
       <nav className="flex items-center gap-2" aria-label="Site">
-        <button onClick={onMode} className="ghost-btn" aria-label={`Switch to ${mode === '3d' ? '2D' : '3D'} view`}>
+        <button onClick={onResume} className="ghost-btn">
+          Résumé
+        </button>
+        <button onClick={onMode} className="ghost-btn hidden sm:block" aria-label={`Switch to ${mode === '3d' ? '2D' : '3D'} view`}>
           {mode === '3d' ? '2D view' : '3D view'}
         </button>
         {entered && (

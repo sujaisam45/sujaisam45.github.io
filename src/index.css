@@ -715,3 +715,47 @@ button.holo-card:hover {
     transition: none !important;
   }
 }
+
+/* ───────── résumé (recruiter fast-path) ───────── */
+.resume {
+  background: radial-gradient(70% 40% at 80% 0%, rgba(99, 102, 241, 0.16), transparent 70%), #060918;
+}
+.r-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e6ebff;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: background 0.2s;
+}
+.r-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.r-btn-primary {
+  color: #04060f;
+  background: #eef1ff;
+  box-shadow: none;
+}
+.r-btn-primary:hover {
+  background: #fff;
+}
+.r-project {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.r-project:hover {
+  background: color-mix(in srgb, var(--accent) 8%, rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@media print {
+  .resume {
+    position: static;
+    background: #fff;
+  }
+}

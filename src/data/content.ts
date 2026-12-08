@@ -90,17 +90,68 @@ export const PROFILE = {
   titles: ['AI Engineer', 'AI Product Builder', 'Future AI Product Manager'],
   headline: 'Welcome to My AI Universe.',
   sub: "I'm Sujai. I build intelligent solutions at the intersection of AI, technology and business.",
+  location: 'Rouen, France',
+  availability: 'Open to a 6-month internship, February to July 2027',
+  summary:
+    'AI & Data Science graduate pursuing the Programme Grande École (PGE) + MSc AI for Business at NEOMA Business School. Inventor on a published Indian patent application and author of 3 research publications (IEEE, Scopus). Hands-on with Python, machine learning, deep learning, computer vision and LLM applications, with a focus on AI agents, automation and data-driven solutions to real business problems.',
 }
+
+export const EXPERIENCE = [
+  {
+    role: 'AI & Computer Vision Intern',
+    org: 'Telkom University',
+    place: 'Bandung, Indonesia',
+    period: 'Jan 2025',
+    points: [
+      'Developed and evaluated YOLO, MobileNetV2 and SSD models for real-time waste classification and object detection.',
+      'Built computer vision pipelines in Python and OpenCV covering preprocessing, training and inference.',
+      'Improved classification accuracy and reduced inference latency for deployment, using transfer learning and systematic model evaluation.',
+      'Worked with an international research team on AI-driven environmental sustainability.',
+    ],
+  },
+  {
+    role: 'IoT Developer Intern',
+    org: 'Universiti Sains Islam Malaysia',
+    place: 'Nilai, Malaysia',
+    period: 'Jul 2024',
+    points: [
+      'Developed an IoT livestock monitoring system combining RFID and cloud data management for real-time animal identification and tracking.',
+      'Built Python + Flask backend modules for real-time processing, monitoring and reporting.',
+      'Automated manual farm record-keeping, reducing administrative workload.',
+    ],
+  },
+]
+
+export const PUBLICATIONS = [
+  { title: 'Comparative Evaluation of Deep Learning Models for Real-Time Waste Classification', venue: 'Jurnal RESTI (Scopus-indexed, Q3)', year: '2026' },
+  { title: 'Virtual Assistant Using Silent Speech Recognition for Speech Impairments Assistance', venue: 'IEEE Conference Publication', year: '2026' },
+  { title: 'Diabetic Retinopathy Prediction Using Deep Learning Techniques', venue: 'IEEE Conference Publication', year: '2026' },
+]
+
+export const PATENT = {
+  title: 'Real-Time Indian Sign Language Translation System Using Landmark-Based Gesture Recognition and Neural Network Classification',
+  detail: 'Published Indian Patent Application IN202641063594 A1 · Inventor',
+}
+
+export const SKILLS = [
+  { group: 'AI & machine learning', items: ['Machine learning', 'Deep learning', 'Computer vision', 'NLP', 'Transfer learning', 'Explainable AI', 'Model evaluation'] },
+  { group: 'Generative AI', items: ['LLMs', 'AI agents & multi-agent systems', 'RAG', 'LLM evaluation', 'Prompt engineering', 'Claude API'] },
+  { group: 'Frameworks & tools', items: ['TensorFlow', 'PyTorch', 'Keras', 'scikit-learn', 'OpenCV', 'Hugging Face Transformers', 'FastAPI', 'Flask', 'Streamlit', 'React', 'Docker', 'Git'] },
+  { group: 'Programming & data', items: ['Python', 'SQL', 'R', 'Pandas', 'NumPy', 'EDA', 'Statistical analysis', 'Data visualisation'] },
+  { group: 'Edge & IoT', items: ['Raspberry Pi', 'Arduino', 'RFID', 'IoT systems'] },
+]
+
+export const LANGUAGES = ['English: professional working proficiency', 'French: A2']
 
 export const CONTACT = {
   github: 'https://github.com/sujaisam45',
   githubHandle: 'sujaisam45',
   /** e.g. 'sujai@example.com' — left blank on purpose; hidden until set */
-  email: '',
+  email: 'sujaisam2004@gmail.com',
   /** full LinkedIn URL — hidden until set */
   linkedin: '',
   /** drop your CV into /public as cv.pdf and set this to '/cv.pdf' — hidden until set */
-  cvUrl: '',
+  cvUrl: 'Sujai_Samraj_CV.pdf',
 }
 
 export const EDUCATION = [
@@ -108,21 +159,21 @@ export const EDUCATION = [
     degree: 'B.Tech, Artificial Intelligence and Data Science',
     school: 'Coimbatore Institute of Technology',
     place: 'Coimbatore, India',
-    period: '2022 – 2026',
+    period: 'Oct 2022 – May 2026',
     note: 'First Class',
   },
   {
-    degree: 'Master in Management (MiM)',
+    degree: 'Programme Grande École (PGE), Master in Management',
     school: 'NEOMA Business School',
     place: 'Rouen, France',
-    period: 'From 2026',
+    period: 'Sep 2026 – present',
     note: '',
   },
   {
     degree: 'MSc AI for Business',
     school: 'NEOMA Business School',
     place: 'Rouen, France',
-    period: 'From 2026',
+    period: 'Sep 2026 – present',
     note: '',
   },
 ]
@@ -130,15 +181,15 @@ export const EDUCATION = [
 /** Journey stops shown by BOSSBOT on the holographic globe (lat/lon used for the 3D globe). */
 export const JOURNEY = [
   { country: 'India', label: 'B.Tech in AI & Data Science, Coimbatore Institute of Technology', lat: 11.0, lon: 77.0 },
-  { country: 'Indonesia', label: 'International internship: IoT, machine learning and AI-driven sustainability', lat: -6.2, lon: 106.8 },
-  { country: 'Malaysia', label: 'International internship: IoT, machine learning and AI-driven sustainability', lat: 3.1, lon: 101.7 },
+  { country: 'Malaysia', label: 'IoT Developer Intern, Universiti Sains Islam Malaysia (Jul 2024): RFID livestock monitoring', lat: 2.8, lon: 101.8 },
+  { country: 'Indonesia', label: 'AI & Computer Vision Intern, Telkom University, Bandung (Jan 2025): real-time waste classification', lat: -6.9, lon: 107.6 },
   { country: 'France', label: 'MiM + MSc AI for Business, NEOMA Business School, Rouen', lat: 49.4, lon: 1.1 },
 ]
 
 export const HIGHLIGHTS = [
-  'Indian patent application IN202641063594 A1: a real-time Indian Sign Language translation system',
-  'Multiple IEEE and journal publications',
-  'International internships in Malaysia and Indonesia',
+  'Inventor on published Indian patent application IN202641063594 A1 (real-time Indian Sign Language translation)',
+  '3 research publications in 2026: two IEEE conference papers and one Scopus-indexed journal article',
+  'AI and IoT internships in Indonesia and Malaysia',
 ]
 
 export const AMBITION =
@@ -166,11 +217,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'waste-yolov8',
     title: 'Waste Classification using YOLOv8',
-    tagline: 'Computer vision that sorts waste',
+    tagline: 'Real-time waste detection for automated sorting',
     description:
-      'An object-detection system built on YOLOv8 that identifies and classifies waste items in images, a building block for smarter, automated waste sorting.',
-    stack: ['YOLOv8', 'Object detection', 'Computer vision'],
-    results: [],
+      'Real-time waste classification and object detection, developed during an AI & Computer Vision internship at Telkom University. YOLO, MobileNetV2 and SSD models were trained and compared with transfer learning, then tuned for accuracy and inference latency for deployment.',
+    stack: ['Python', 'YOLO', 'MobileNetV2', 'SSD', 'OpenCV', 'Transfer learning'],
+    results: ['Published as “Comparative Evaluation of Deep Learning Models for Real-Time Waste Classification”, Jurnal RESTI (Scopus-indexed, Q3), 2026'],
     accent: '#4ade9b',
     glyph: 'detect',
   },
@@ -179,10 +230,10 @@ export const PROJECTS: Project[] = [
     title: 'Indian Sign Language Translator',
     tagline: 'Real-time sign-to-text translation',
     description:
-      'A real-time translation system for Indian Sign Language that recognises signs from video and turns them into text, aimed at making everyday communication more accessible.',
-    stack: ['Computer vision', 'Deep learning', 'Real-time inference'],
-    results: [],
-    badges: ['Indian patent application IN202641063594 A1'],
+      'A real-time Indian Sign Language translation system that uses MediaPipe hand landmarks and a neural-network classifier to turn gestures into text, deployed on edge hardware to make everyday communication more accessible.',
+    stack: ['Python', 'TensorFlow', 'MediaPipe', 'OpenCV', 'Streamlit', 'Raspberry Pi 5'],
+    results: ['Recognises 66 ISL gesture classes', 'Runs real-time inference on a Raspberry Pi 5'],
+    badges: ['Published Indian patent application IN202641063594 A1'],
     accent: '#38e1ff',
     glyph: 'hand',
   },
@@ -213,9 +264,9 @@ export const PROJECTS: Project[] = [
     title: 'SpineGuard',
     tagline: 'Explainable cervical spine injury detection',
     description:
-      'Automated cervical spine injury classification from medical images using a DenseNet121 backbone, with Grad-CAM heatmaps that show clinicians where the model is looking, ensemble prediction, and uncertainty quantification for safer clinical deployment. Began as a B.Tech final project and is now being written up as a journal manuscript.',
-    stack: ['DenseNet121', 'Grad-CAM', 'Ensemble learning', 'Uncertainty quantification', 'Medical imaging'],
-    results: [],
+      'A DenseNet121 model that classifies cervical spine X-rays as fracture, dislocation or normal. It uses two-stage transfer learning, and Grad-CAM heatmaps show clinicians where the model is looking. A Streamlit web app delivers real-time diagnosis with visual explanations, completing an end-to-end AI-assisted imaging workflow.',
+    stack: ['Python', 'TensorFlow', 'DenseNet121', 'Grad-CAM', 'OpenCV', 'Streamlit'],
+    results: ['3-class classification: fracture, dislocation, normal', 'Real-time diagnosis web app with visual explanations'],
     badges: ['Journal manuscript in preparation'],
     accent: '#ffc861',
     glyph: 'spine',
@@ -227,19 +278,19 @@ export const PROJECTS: Project[] = [
 export const AI_SKILLS = [
   {
     group: 'Computer vision',
-    items: ['Object detection with YOLOv8', 'Medical image classification (DenseNet121)', 'Real-time sign language recognition'],
+    items: ['Real-time object detection (YOLO, MobileNetV2, SSD)', 'Medical X-ray classification (DenseNet121)', 'Sign language recognition with MediaPipe on Raspberry Pi 5'],
   },
   {
     group: 'Deep learning you can trust',
-    items: ['Grad-CAM explainability', 'Ensemble prediction', 'Uncertainty quantification'],
+    items: ['Grad-CAM explainability', 'Two-stage transfer learning', 'Systematic model evaluation'],
   },
   {
     group: 'LLMs & agents',
-    items: ['Multi-agent application design', 'LLM extraction pipelines (Anthropic API)', 'Automated evaluation harnesses'],
+    items: ['AI agents & multi-agent systems', 'LLM extraction pipelines (Claude API)', 'RAG and LLM evaluation harnesses'],
   },
   {
     group: 'Research',
-    items: ['Patent application (Indian Sign Language translation)', 'IEEE and journal publications'],
+    items: ['Published patent application (Indian Sign Language translation)', '2 IEEE conference papers + 1 Scopus-indexed journal article (2026)'],
   },
 ]
 
@@ -277,5 +328,5 @@ export const DATA_SCIENCE = {
     { title: 'Contract Intelligence', text: 'Confidence-threshold review queues and an automated eval harness, built on the CUAD dataset.' },
     { title: 'GPS Track Optimizer', text: 'Cleaning noisy location data into usable tracks.' },
   ],
-  strengths: ['Data cleaning', 'Predictive modelling', 'Model evaluation', 'Data-driven decision making'],
+  strengths: ['Python, SQL, R', 'Pandas & NumPy', 'Data cleaning & EDA', 'Statistical analysis', 'Data visualisation', 'Predictive modelling'],
 }

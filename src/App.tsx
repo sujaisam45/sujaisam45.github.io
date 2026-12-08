@@ -5,18 +5,21 @@ import { initialMode, saveMode, useCompact, type Mode } from './hooks/env'
 import { Dock, Hero, Loader, TopBar } from './ui/Chrome'
 import { Panel } from './ui/Panel'
 import { ProjectDetail } from './ui/ProjectDetail'
+import { Resume } from './ui/Resume'
 import { Scene2D } from './ui/Scene2D'
 
 const Factory = lazy(() => import('./three/Factory'))
 
-type View = 'hero' | 'overview' | RobotId | 'contact'
+type View = 'hero' | 'overview' | RobotId | 'contact' | 'resume'
 
 const hashToView = (h: string): View | null => {
   const key = h.replace(/^#/, '')
   if (key === 'contact') return 'contact'
+  if (key === 'resume') return 'resume'
   return ROBOTS.find((r) => r.hash === key)?.id ?? null
 }
-const viewToHash = (v: View) => (v === 'contact' ? 'contact' : v === 'hero' || v === 'overview' ? '' : robotById(v).hash)
+const viewToHash = (v: View) =>
+  v === 'contact' || v === 'resume' ? v : v === 'hero' || v === 'overview' ? '' : robotById(v).hash
 
 export default function App() {
   const [mode, setMode] = useState<Mode>(initialMode)
@@ -26,7 +29,8 @@ export default function App() {
   const [chatter, setChatter] = useState<{ id: RobotId; text: string } | null>(null)
   const compact = useCompact()
   const entered = view !== 'hero'
-  const panelOpen = view !== 'hero' && view !== 'overview'
+  const resumeOpen = view === 'resume'
+  const panelOpen = view !== 'hero' && view !== 'overview' && !resumeOpen
   const activeRobot: RobotId | null = view === 'contact' ? 'boss' : panelOpen ? (view as RobotId) : null
 
   const go = useCallback((v: View) => {
@@ -109,7 +113,8 @@ export default function App() {
         <Suspense fallback={<Loader />}>
           <div className="fixed inset-0">
             <Factory
-              view={view}
+              view={resumeOpen ? 'overview' : view}
+              paused={resumeOpen}
               hovered={hovered}
               setHovered={setHovered}
               onSelect={(id) => entered && go(id)}
@@ -119,15 +124,15 @@ export default function App() {
           </div>
         </Suspense>
       ) : (
-        <Scene2D hovered={hovered} active={activeRobot} onHover={setHovered} onSelect={(id) => go(id)} interactive={entered} />
+        <Scene2D hovered={hovered} active={activeRobot} onHover={setHovered} onSelect={(id) => go(id)} interactive={entered && !resumeOpen} />
       )}
 
-      <TopBar entered={entered} mode={mode} onMode={toggleMode} onContact={() => go('contact')} onHome={() => go(entered ? 'overview' : 'hero')} />
+      <TopBar entered={entered} mode={mode} onMode={toggleMode} onContact={() => go('contact')} onResume={() => go('resume')} onHome={() => go(entered ? 'overview' : 'hero')} />
 
-      <AnimatePresence>{!entered && <Hero onEnter={() => go('overview')} />}</AnimatePresence>
+      <AnimatePresence>{!entered && <Hero onEnter={() => go('overview')} onResume={() => go('resume')} />}</AnimatePresence>
 
       <AnimatePresence>
-        {entered && mode === '3d' && !(compact && panelOpen) && (
+        {entered && !resumeOpen && mode === '3d' && !(compact && panelOpen) && (
           <Dock shifted={panelOpen} active={activeRobot} hovered={hovered} onHover={setHovered} onSelect={(id) => go(id)} />
         )}
       </AnimatePresence>
@@ -153,6 +158,7 @@ export default function App() {
             )}
           </AnimatePresence>
         </main>
+        <AnimatePresence>{resumeOpen && <Resume onClose={() => go('overview')} onOpenProject={setProject} />}</AnimatePresence>
         <AnimatePresence>
           {project && <ProjectDetail key={project.id} project={project} onClose={() => setProject(null)} onNav={(p) => setProject(PROJECTS.find((x) => x.id === p.id)!)} />}
         </AnimatePresence>
